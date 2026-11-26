@@ -1,0 +1,35 @@
+{% extends "main.html" %}
+
+
+{% block content %}
+
+    <h1>APPOINTMENTS</h1>
+
+    <a href="{% url 'create_app' %}"><button>Add Appointments</button></a>
+
+        <table border="2">
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Appointment Date</th>
+                <th>Appointment Time</th>
+                <th>Status</th>
+            </tr>
+
+            {% for i in context %}
+
+            <tr>
+                <td>{{ i.patient }}</td>
+                <td>{{ i.doctor }}</td>
+                <td>{{ i.app_date }}</td>
+                <td>{{ i.app_time }}</td>
+                <td>{{ i.status }}</td>
+                <td><a href="{% url 'update_app' i.id %}"><button>Update</button></a></td>
+                <td><a href="{% url 'delete_app' i.id %}"><button>Delete</button></a></td>
+            </tr>
+              
+            {% endfor %}
+        </table>
+          
+{% endblock %}
+    

@@ -1,0 +1,33 @@
+{% extends "main.html" %}
+
+
+{% block content %}
+
+    <h1>PATIENTS</h1>
+
+    <a href="{% url 'create_pat' %}"><button>Add Patients</button></a>
+
+        <table border="2">
+            <tr>
+                <td>Name</td>
+                <td>Contact</td>
+                <td>Email</td>
+                <td>Cause</td>
+            </tr>
+
+            {% for i in context %}
+
+            <tr>
+                <td>{{ i.name }}</td>
+                <td>{{ i.contact }}</td>
+                <td>{{ i.email }}</td>
+                <td>{{ i.cause }}</td>
+                <td><a href="{% url 'update_pat' i.id %}"><button>Update</button></a></td>
+                <td><a href="{% url 'delete_pat' i.id %}"><button>Delete</button></a></td>
+            </tr>
+              
+            {% endfor %}
+        </table>
+          
+{% endblock %}
+    

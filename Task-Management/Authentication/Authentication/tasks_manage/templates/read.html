@@ -1,0 +1,16 @@
+{% extends "main.html" %}
+
+{% block content %}
+
+  <a href="{% url 'create' %}"><button>ADD TASKS</button></a>
+
+    {% for i in context %}
+      TASK NAME: {{ i.tname }} <br>
+      TASK DESCRIPTION: {{ i.desc }} <br>
+      TASK ADDED AT: {{ i.tadded_at }} <br>
+      TASK STATUS:  {{ i.tstatus }} <br>
+      <a href="{% url 'update' i.id %}"><button>UPDATE</button></a>
+      <a href="{% url 'delete' i.id %}"><button>DELETE</button></a>
+    {% endfor %}
+  
+{% endblock %}

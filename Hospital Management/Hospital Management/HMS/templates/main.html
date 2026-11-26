@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>Hospital Management</title>
+</head>
+<body>
+
+    {% include 'nav.html' %}
+
+    <center>
+<!-- tags -> used to fetch the message type. -->
+        {% for i in messages %}
+        {{ i.tags }}
+          <section class="{{ i.tags }} alert-message"> 
+            {{ i }}
+          </section>
+        {% endfor %}
+        
+        {% block content %}
+            
+        {% endblock content %}
+            
+    </center>
+
+    <script>
+        let messages = document.querySelectorAll('.alert-message')
+        setTimeout(function() {
+            messages.forEach(function(message) {
+                message.style.display = 'none'
+            })
+        }, 5000)
+    </script>
+    
+</body>
+</html>

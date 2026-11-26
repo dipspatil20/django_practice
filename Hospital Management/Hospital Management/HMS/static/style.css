@@ -1,0 +1,58 @@
+nav ul{
+    height: 150px;
+    width: 100%;
+    background-color: cornsilk;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+li{
+    text-decoration: none;
+}
+
+a{
+    color: darkblue;
+    text-decoration: none;
+}
+
+.success {
+    background-color: green;
+    color: white;
+    padding: 15px;
+}
+
+
+@keyframes disappear {
+    0% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    100% {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+.error {
+    background-color: red;
+    color: white;
+    padding: 5px;
+}
+
+.success, .error {
+    animation: disappear 2s ease-out 3s forwards;
+    animation: appear 2s ease-in forwards;
+}

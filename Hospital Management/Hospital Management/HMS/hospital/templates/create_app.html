@@ -1,0 +1,17 @@
+{% extends "main.html" %}
+
+
+{% block content %}
+
+    <h1>Book your Appointments with the doctor here...</h1>
+    <table border="2">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_table }}
+            <button type="submit">SUBMIT</button>
+            <a href="{% url 'read_app' %}"><button>View Appointments</button></a>
+        </form>
+    </table>
+    
+{% endblock content %}
+    

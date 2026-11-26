@@ -1,0 +1,14 @@
+{% extends "main.html" %}
+
+
+{% block content %}
+
+    <h1>Are you sure to delete??</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">YES</button>
+        <a href="{% url 'read_doc' %}"><button>NO</button></a>
+    </form>
+    
+{% endblock content %}
+    
